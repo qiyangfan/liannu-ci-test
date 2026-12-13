@@ -1,0 +1,18 @@
+name: ci-test
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  liannu-check:
+    runs-on: ubuntu-latest
+    steps:
+      # 公开的主仓：为组合动作提供 liannu 源码（安装二进制用）
+      - uses: actions/checkout@v4
+        with:
+          repository: qiyangfan/liannu
+          path: liannu
+      - uses: ./.github/actions/liannu-check
+        with:
+          sql-glob: 'sql/*.sql'

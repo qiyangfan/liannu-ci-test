@@ -1,0 +1,39 @@
+name: 'liannu check'
+description: '安装 liannu 命令行并对 SQL 文件执行判定（组合动作，007 任务 4.1）'
+inputs:
+  sql-glob:
+    description: 'SQL 文件的 glob'
+    required: false
+    default: 'sql/*.sql'
+  source-path:
+    description: 'liannu 源码所在路径（工作流里 checkout 的位置）'
+    required: false
+    default: 'liannu'
+runs:
+  using: 'composite'
+  steps:
+    - name: 安装 Rust 工具链
+      uses: dtolnay/rust-toolchain@stable
+      with:
+        workdir: ${{ inputs.source-path }}
+    - name: 缓存
+      uses: Swatinem/rust-cache@v2
+      with:
+        workspaces: ${{ inputs.source-path }}
+    - name: 安装 liannu
+      shell: bash
+      run: cargo install --locked --path ${{ inputs.source-path }}/crates/liannu-cli
+    - name: 判定样例 SQL（拦截样例预期退出码 1）
+      shell: bash
+      run: |
+        set -uo pipefail
+        status=0
+        for f in ${{ inputs.sql-glob }}; do
+          echo "== $f"
+          set +e
+          liannu check --dialect postgres --format json < "$f"
+          rc=$?
+          set -e
+          if [ $rc -gt 2 ]; then status=1; fi
+        done
+        exit $status
