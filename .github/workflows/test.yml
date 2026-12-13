@@ -8,6 +8,8 @@ jobs:
   liannu-check:
     runs-on: ubuntu-latest
     steps:
+      # 测试仓库自身（组合动作与样例 SQL 在这里）
+      - uses: actions/checkout@v4
       # 公开的主仓：为组合动作提供 liannu 源码（安装二进制用）
       - uses: actions/checkout@v4
         with:
@@ -16,3 +18,4 @@ jobs:
       - uses: ./.github/actions/liannu-check
         with:
           sql-glob: 'sql/*.sql'
+          source-path: liannu

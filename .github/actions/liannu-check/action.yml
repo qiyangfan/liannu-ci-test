@@ -14,15 +14,13 @@ runs:
   steps:
     - name: 安装 Rust 工具链
       uses: dtolnay/rust-toolchain@stable
-      with:
-        workdir: ${{ inputs.source-path }}
     - name: 缓存
       uses: Swatinem/rust-cache@v2
       with:
         workspaces: ${{ inputs.source-path }}
     - name: 安装 liannu
       shell: bash
-      run: cargo install --locked --path ${{ inputs.source-path }}/crates/liannu-cli
+      run: cargo install --locked --path "${{ inputs.source-path }}/crates/liannu-cli"
     - name: 判定样例 SQL（拦截样例预期退出码 1）
       shell: bash
       run: |
