@@ -9,12 +9,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       # 测试仓库自身（组合动作与样例 SQL 在这里）
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7（node24）
+        with:
+          persist-credentials: false
       # 公开的主仓：为组合动作提供 liannu 源码（安装二进制用）
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7（node24）
         with:
           repository: qiyangfan/liannu
           path: liannu
+          persist-credentials: false
       - uses: ./.github/actions/liannu-check
         with:
           sql-glob: 'sql/*.sql'
